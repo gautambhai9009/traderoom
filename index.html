@@ -1,145 +1,443 @@
-  <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#061710">
+
 <title>TRADE WITH MUNAAF</title>
 
-  <!-- Meta Pixel 1897036971483018 — put this part in the page HEAD (as high as possible), use it instead of any other Pixel code for this ID, and leave the page builder's own Facebook Pixel setting empty. The autoConfig line stops SubscribedButtonClick. -->
+<!-- META PIXEL -->
 <script>
 !function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
 n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
+if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];
+t=b.createElement(e);t.async=!0;
+t.src=v;
+s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)
+}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('set', 'autoConfig', false, '1897036971483018'); // no automatic button-click events
+
+fbq('set', 'autoConfig', false, '1897036971483018');
 fbq('init', '1897036971483018');
 fbq('track', 'PageView');
 </script>
 
-<!-- Join button (or give your own button id="telegramBtn") -->
-<a href="https://t.me/MunaaMunaaftradeftrade_bot" id="telegramBtn">Join Telegram Channel</a>
+<style>
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
 
+:root{
+--gold:#eac779;
+}
+
+body{
+font-family:Arial,Helvetica,sans-serif;
+background:
+radial-gradient(ellipse at top,#194b35 0%,transparent 48%),
+linear-gradient(160deg,#081e15,#030b08);
+color:#fff;
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:15px;
+}
+
+.card{
+width:100%;
+max-width:420px;
+padding:clamp(18px,3vh,28px) 18px;
+text-align:center;
+border:1px solid #eac77940;
+border-radius:26px;
+background:linear-gradient(150deg,#112c22,#081710);
+box-shadow:0 15px 60px #0005;
+}
+
+.top-line{
+width:70px;
+height:3px;
+background:linear-gradient(90deg,transparent,var(--gold),transparent);
+margin:0 auto 16px;
+}
+
+.logo{
+width:100px;
+height:100px;
+margin:0 auto 14px;
+border:3px solid var(--gold);
+border-radius:50%;
+overflow:hidden;
+background:#153b2a;
+box-shadow:0 0 25px #eac77935;
+display:grid;
+place-items:center;
+}
+
+.logo img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.logo span{
+font-size:32px;
+font-weight:900;
+color:var(--gold);
+}
+
+.eyebrow{
+font-size:9px;
+letter-spacing:2px;
+color:var(--gold);
+font-weight:700;
+margin-bottom:8px;
+}
+
+h1{
+font-size:clamp(26px,7vw,34px);
+line-height:1.06;
+font-weight:900;
+letter-spacing:-.7px;
+}
+
+.separator{
+width:45px;
+height:1px;
+background:var(--gold);
+opacity:.5;
+margin:14px auto;
+}
+
+.tagline{
+font-size:clamp(17px,4.5vw,20px);
+line-height:1.4;
+color:#f7e8c5;
+font-weight:700;
+margin-bottom:8px;
+}
+
+.features{
+display:grid;
+gap:7px;
+margin:18px 0;
+text-align:left;
+}
+
+.feature{
+display:flex;
+align-items:center;
+gap:10px;
+padding:10px 12px;
+border:1px solid #ffffff12;
+background:#ffffff06;
+border-radius:10px;
+font-size:13px;
+font-weight:600;
+}
+
+.check{
+color:var(--gold);
+font-size:14px;
+}
+
+.cta{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+width:100%;
+min-height:55px;
+padding:15px 10px;
+background:linear-gradient(110deg,#e2bb65,#f8dfa1,#e5bd69);
+color:#102017;
+text-decoration:none;
+border-radius:13px;
+font-size:clamp(13px,3.8vw,15px);
+font-weight:900;
+box-shadow:0 5px 25px #eac77935;
+transition:transform .15s,box-shadow .15s;
+cursor:pointer;
+border:0;
+-webkit-tap-highlight-color:transparent;
+}
+
+.cta:active{
+transform:scale(.97);
+}
+
+.cta svg{
+width:23px;
+height:23px;
+flex-shrink:0;
+}
+
+.assurance{
+font-size:11px;
+color:#a6bcb2;
+margin-top:12px;
+}
+
+.disclaimer{
+border-top:1px solid #ffffff12;
+padding-top:10px;
+margin-top:14px;
+color:#91a99c;
+font-size:10px;
+line-height:1.5;
+}
+
+.advertised{
+margin-top:10px;
+font-size:11px;
+color:#a6bcb2;
+}
+
+.advertised a{
+color:var(--gold);
+font-weight:700;
+text-decoration:none;
+}
+
+.advertised a:hover{
+text-decoration:underline;
+}
+
+@media(max-width:360px){
+.card{
+padding:18px 13px;
+}
+.cta{
+font-size:13px;
+}
+}
+
+@media(prefers-reduced-motion:reduce){
+.cta{transition:none}
+}
+</style>
+</head>
+
+<body>
+
+<main class="card">
+
+<div class="top-line"></div>
+
+<div class="logo">
+<img
+src="https://i.ibb.co/Rphf12QQ/v-Zewwe-Mqkzyk6-Tgsb-MPYld8r-Pyz-WBjx1j-PVSh-A3g8f5-Rag-F5-E-g-BBfw-ORd-Lq-VLX0ql-Tsf-Oh-H-H8m-ATXDd-Ul.jpg"
+alt="NIKHITA TELUGU TRADER"
+onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
+<span hidden>SM</span>
+</div>
+
+<div class="eyebrow">
+KNOWLEDGE • DISCIPLINE • COMMUNITY
+</div>
+
+<h1>TRADE ROOM</h1>
+
+<div class="separator"></div>
+
+<div class="tagline">
+Learn the market with knowledge, patience and understanding
+</div>
+
+<div class="features">
+
+<div class="feature">
+<span class="check">✦</span>
+Stock Market Education &amp; Awareness
+</div>
+
+<div class="feature">
+<span class="check">✦</span>
+Daily Market Insights
+</div>
+
+<div class="feature">
+<span class="check">✦</span>
+Risk Management &amp; Market Knowledge
+</div>
+
+</div>
+
+<!-- MAIN TRACKED JOIN BUTTON -->
+<a
+class="cta"
+id="telegramBtn"
+href="https://t.me/MunaaMunaaftradeftrade_bot"
+target="_blank"
+rel="noopener">
+
+<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+<path d="M21.7 3.3 2.9 10.6c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-15.2c.3-1.3-.5-1.9-1.2-1.4ZM9.4 13.3l9.4-5.9c.5-.3.9-.1.5.2l-7.8 7-.3 3.4-1.8-4.7Z"/>
+</svg>
+
+JOIN TELEGRAM CHANNEL
+
+</a>
+
+<div class="assurance">
+Click above to join our Telegram community
+</div>
+
+<div class="disclaimer">
+Educational purposes only. Not investment advice.
+Financial markets involve risk. No guaranteed returns.
+No claim of Shariah compliance is made.
+</div>
+
+<div class="advertised">
+Advertised By
+<a href="https://telegram.me/+3XoqJNLxYHswNTc1"
+target="_blank"
+rel="noopener">
+Adbuild agency
+</a>
+</div>
+
+</main>
+
+<!-- CROCX TRACKING -->
 <script>
 // CROCX TRACKING — do not remove or modify
-var CROCX_BASE      = "https://crocxmedia.com"; // tracker address, no trailing slash
-var CLIENT_CODE     = "gautam";                    // this client's code
-var BOT_LINK        = "https://t.me/MunaaMunaaftradeftrade_bot"; // your Telegram bot
+var CROCX_BASE = "https://crocxmedia.com";
+var CLIENT_CODE = "gautam";
+var BOT_LINK = "https://t.me/MunaaMunaaftradeftrade_bot";
 
-(function () {
-  var AND    = String.fromCharCode(38); // the and-sign, written this way so page builders can't remove it
-  var params = new URLSearchParams(window.location.search);
-  var fbclid = params.has('fbclid') ? params.get('fbclid') : '';
-  var cmp    = params.has('cmp') ? params.get('cmp') : '';
-  var page   = location.origin + location.pathname; // this landing page — Meta gets it as the event URL
+(function(){
 
-  if (fbclid) {
-    document.cookie = "fbclid_" + CLIENT_CODE + "=" + fbclid + ";path=/;max-age=86400";
-  }
+var AND = String.fromCharCode(38);
+var params = new URLSearchParams(window.location.search);
 
-  var img = new Image();
-  img.src = CROCX_BASE + "/track_view.php?client=" + encodeURIComponent(CLIENT_CODE)
-            + AND + "cmp=" + encodeURIComponent(cmp)
-            + AND + "fbclid=" + encodeURIComponent(fbclid)
-            + AND + "src=" + encodeURIComponent(page);
+var fbclid = params.has('fbclid')
+? params.get('fbclid') : '';
 
-  // Meta browser IDs (_fbp, _fbc) — read at the moment of the click, after the Pixel has set them
-  function getCookie(name) {
-    var all = document.cookie.split('; ');
-    for (var i = 0; i !== all.length; i++) {
-      var kv = all[i].split('=');
-      if (kv[0] === name) return kv.slice(1).join('=');
-    }
-    return '';
-  }
+var cmp = params.has('cmp')
+? params.get('cmp') : '';
 
-  // This visitor's join code — the button opens your bot with it: t.me/yourbot?start=CODE
-  var JOIN_CODE = '';
-  for (var c = 0; c !== 16; c++) JOIN_CODE += '0123456789abcdef'.charAt(Math.floor(Math.random() * 16));
+var page = location.origin + location.pathname;
 
-  function joinUrl() {
-    var url = CROCX_BASE + "/join.php?client=" + encodeURIComponent(CLIENT_CODE);
-    url += AND + "code=" + JOIN_CODE;
-    if (cmp) url += AND + "cmp=" + encodeURIComponent(cmp);
-    if (fbclid) url += AND + "fbclid=" + encodeURIComponent(fbclid);
-    var fbp = getCookie('_fbp'), fbc = getCookie('_fbc');
-    if (fbp) url += AND + "fbp=" + encodeURIComponent(fbp);
-    if (fbc) url += AND + "fbc=" + encodeURIComponent(fbc);
-    url += AND + "src=" + encodeURIComponent(page);
-    return url;
-  }
+if(fbclid){
+document.cookie =
+"fbclid_" + CLIENT_CODE + "=" +
+encodeURIComponent(fbclid) +
+";path=/;max-age=86400;SameSite=Lax";
+}
 
-  // Join buttons: id="telegramBtn", or any link to #tg-join or to this dashboard's join.php
-  var SEL = '#telegramBtn, a[href="#tg-join"], a[href*="/join.php?client="], [data-crocx]';
-  var btns = document.querySelectorAll(SEL);
-  // The buttons go straight to Telegram; the click is recorded in the background
-  for (var b = 0; b !== btns.length; b++) { btns[b].setAttribute("href", BOT_LINK + "?start=" + JOIN_CODE); btns[b].setAttribute("data-crocx", "1"); }
+var img = new Image();
 
-  // On the Join click (only if the click really goes ahead)
-  document.addEventListener("click", function (e) {
-    if (e.defaultPrevented) return;
-    var t = e.target.closest ? e.target.closest(SEL) : null;
-    if (!t) return;
-    var report = joinUrl() + AND + "beacon=1";
-    if (navigator.sendBeacon) { navigator.sendBeacon(report); } else { new Image().src = report; }
-  });
+img.src = CROCX_BASE +
+"/track_view.php?client=" +
+encodeURIComponent(CLIENT_CODE) +
+AND + "cmp=" + encodeURIComponent(cmp) +
+AND + "fbclid=" + encodeURIComponent(fbclid) +
+AND + "src=" + encodeURIComponent(page);
+
+// COOKIE READER
+function getCookie(name){
+
+var all = document.cookie.split('; ');
+
+for(var i=0;i<all.length;i++){
+
+var kv = all[i].split('=');
+
+if(kv[0] === name){
+return kv.slice(1).join('=');
+}
+
+}
+
+return '';
+}
+
+// UNIQUE JOIN CODE
+var JOIN_CODE = '';
+
+for(var c=0;c!==16;c++){
+
+JOIN_CODE +=
+'0123456789abcdef'.charAt(
+Math.floor(Math.random()*16)
+);
+
+}
+
+// JOIN TRACKING URL
+function joinUrl(){
+
+var url = CROCX_BASE +
+"/join.php?client=" +
+encodeURIComponent(CLIENT_CODE);
+
+url += AND + "code=" + JOIN_CODE;
+
+if(cmp){
+url += AND + "cmp=" + encodeURIComponent(cmp);
+}
+
+if(fbclid){
+url += AND + "fbclid=" + encodeURIComponent(fbclid);
+}
+
+var fbp = getCookie('_fbp');
+var fbc = getCookie('_fbc');
+
+if(fbp){
+url += AND + "fbp=" + encodeURIComponent(fbp);
+}
+
+if(fbc){
+url += AND + "fbc=" + encodeURIComponent(fbc);
+}
+
+url += AND + "src=" + encodeURIComponent(page);
+
+return url;
+}
+
+// MAIN BUTTON
+var btn = document.getElementById('telegramBtn');
+
+if(btn){
+
+btn.href = BOT_LINK + "?start=" + JOIN_CODE;
+btn.setAttribute("data-crocx","1");
+
+// CLICK TRACKING
+btn.addEventListener("click",function(){
+
+var report = joinUrl() + AND + "beacon=1";
+
+if(navigator.sendBeacon){
+
+navigator.sendBeacon(report);
+
+}else{
+
+var beacon = new Image();
+beacon.src = report;
+
+}
+
+});
+
+}
+
 })();
 </script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{--gold:#eac779}
-body{font-family:Arial,Helvetica,sans-serif;background:radial-gradient(ellipse at top,#194b35 0%,transparent 48%),linear-gradient(160deg,#081e15,#030b08);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
-.card{width:100%;max-width:420px;padding:clamp(18px,3vh,28px) 18px;text-align:center;border:1px solid #eac77940;border-radius:26px;background:linear-gradient(150deg,#112c22,#081710);box-shadow:0 15px 60px #0005}
-.top-line{width:70px;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto 16px}
-.logo{width:100px;height:100px;margin:0 auto 14px;border:3px solid var(--gold);border-radius:50%;overflow:hidden;background:#153b2a;box-shadow:0 0 25px #eac77935;display:grid;place-items:center}
-.logo img{width:100%;height:100%;object-fit:cover}
-.logo span{font-size:32px;font-weight:900;color:var(--gold)}
-.eyebrow{font-size:9px;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:8px}
-h1{font-size:clamp(26px,7vw,34px);line-height:1.06;font-weight:900;letter-spacing:-.7px}
-h1 span{display:block;color:var(--gold);margin-top:4px}
-.separator{width:45px;height:1px;background:var(--gold);opacity:.5;margin:14px auto}
-.tagline{font-size:clamp(17px,4.5vw,20px);line-height:1.4;color:#f7e8c5;font-weight:700;margin-bottom:8px}
-.description{color:#c3d3ca;font-size:13px;line-height:1.6;max-width:330px;margin:auto}
-.features{display:grid;gap:7px;margin:18px 0;text-align:left}
-.feature{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid #ffffff12;background:#ffffff06;border-radius:10px;font-size:13px;font-weight:600}
-.check{color:var(--gold);font-size:14px}
-.cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:16px 8px;background:linear-gradient(110deg,#e2bb65,#f8dfa1,#e5bd69);color:#102017;text-decoration:none;border-radius:13px;font-size:clamp(13px,3.8vw,15px);font-weight:900;box-shadow:0 5px 25px #eac77935;transition:transform .15s}
-.cta:active{transform:scale(.98)}
-.cta svg{width:23px;height:23px;flex-shrink:0}
-.assurance{font-size:11px;color:#a6bcb2;margin-top:12px}
-.disclaimer{border-top:1px solid #ffffff12;padding-top:10px;margin-top:14px;color:#91a99c;font-size:10px;line-height:1.5}
-.advertised{margin-top:10px;font-size:11px;color:#a6bcb2}
-.advertised a{color:var(--gold);font-weight:700;text-decoration:underline}
-@media(prefers-reduced-motion:reduce){.cta{transition:none}}
-</style>
 
-</head>
-<body>
-<main class="card">
-  <div class="top-line"></div>
-  <div class="logo">
-    <img src="https://i.ibb.co/Rphf12QQ/v-Zewwe-Mqkzyk6-Tgsb-MPYld8r-Pyz-WBjx1j-PVSh-A3g8f5-Rag-F5-E-g-BBfw-ORd-Lq-VLX0ql-Tsf-Oh-H-H8m-ATXDd-Ul.jpg" alt="NIKHITA TELUGU TRADER" onerror="this.style.display='none';this.nextElementSibling.hidden=false;">
-    <span hidden>SM</span>
-  </div>
-  <div class="eyebrow">KNOWLEDGE • DISCIPLINE • COMMUNITY</div>
-  <h1>TRADE ROOM<span></span></h1>
-  <div class="separator"></div>
-  <div class="tagline">Learn the market with knowledge, patience and understanding</div>
-   <div class="features">
-    <div class="feature"><span class="check">✦</span>Stock Market Education &amp; Awareness</div>
-    <div class="feature"><span class="check">✦</span>Daily Market Insights</div>
-    <div class="feature"><span class="check">✦</span>Risk Management &amp; Market Knowledge</div>
-  </div>
-  <a class="cta" href="" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 3.3 2.9 10.6c-1.3.5-1.3 1.2-.2 1.5l4.8 1.5 1.8 5.5c.2.6.1.8.7.8.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-15.2c.3-1.3-.5-1.9-1.2-1.4ZM9.4 13.3l9.4-5.9c.5-.3.9-.1.5.2l-7.8 7-.3 3.4-1.8-4.7Z"/></svg>
-    JOIN TELEGRAM CHANNEL
-  </a>
-  <div class="disclaimer">Educational purposes only. Not investment advice. Financial markets involve risk. No guaranteed returns. No claim of Shariah compliance is made.</div>
-  <div class="advertised">Advertised By <a href="https://telegram.me/+3XoqJNLxYHswNTc1" target="_blank" rel="noopener">Adbuild agency</a></div>
-</main>
 </body>
 </html>
